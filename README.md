@@ -122,6 +122,7 @@ Projeto desenvolvido por:
 | Isabelli   |
 | Stefany    |
 | Yslla      |
+| Rodrigo    |
 
 ---
 
