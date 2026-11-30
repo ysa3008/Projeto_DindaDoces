@@ -123,7 +123,7 @@ Projeto desenvolvido por:
 | Stefany    |
 | Yslla      |
 | Rodrigo    |
-
+| Luiz Carlos|
 ---
 
 <div align="center">
