@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar pedido — Donuts (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E8A0B5',
+        'on-primary': '#0D0D0D',
+        'rosa-chic': '#E8A0B5',
+        'rosa-claro': '#F4C6D5',
+        'rosa-suave': '#D98BA6',
+        'rosa-escuro': '#B96883',
+        'surface': '#0D0D0D',
+        'surface-container': '#191919',
+        'surface-container-low': '#121212',
+        'surface-container-high': '#222222',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#C9C9C9',
+        'outline': '#333333',
+        'outline-variant': '#262626',
+        'success': '#6EE7B7',
+        'on-success': '#0D0D0D',
+        'error': '#FCA5A5',
+        'on-error': '#0D0D0D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-3xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <a href="#inicio" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-surface-container border border-rosa-escuro/60 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">bakery_dining</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">Donuts</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">DOCES ARTESANAIS</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-1.5 rounded border border-outline bg-surface-container text-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:border-rosa-suave hover:text-rosa-claro">
+            <span data-design-text-token="label-lg">Início</span>
+          </button>
+          <button data-component-id="button-header-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-1.5 rounded bg-primary text-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change hover:bg-rosa-claro">
+            <span data-design-text-token="label-lg">Cardápio</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-rosa-escuro bg-surface-container text-on-surface font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change hover:border-primary hover:text-rosa-claro">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">Sacola (1)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Navigation Row for Tablet -->
+      <nav aria-label="Navegação principal" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-3xl mx-auto px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#inicio" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-rosa-claro">Início</a>
+          <a href="#cardapio" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-rosa-claro">Cardápio</a>
+          <a href="#combos" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-rosa-claro">Combos</a>
+          <a href="#promocoes" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-rosa-claro">Promoções</a>
+          <a href="#avaliacoes" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-rosa-claro">Avaliações</a>
+          <a href="#contato" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-rosa-claro">Contato</a>
+          <a href="#checkout" class="font-label text-label-sm uppercase px-gutter-sm py-1 rounded border border-rosa-escuro text-rosa-claro bg-surface-container">Página de pedido</a>
+        </div>
+      </nav>
+
+      <!-- Sub-info Bar -->
+      <div class="border-t border-outline-variant bg-surface">
+        <div class="max-w-3xl mx-auto px-gutter-lg py-1.5 flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Feito artesanalmente • Pronto no dia</span>
+          <a href="#atendimento" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-rosa-claro">Atendimento rápido</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="checkout" class="flex-1 w-full max-w-3xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Hero Header + Editorial Badge -->
+      <section class="grid grid-cols-12 items-center gap-gutter-md">
+        <div class="col-span-7 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">Só mais um passo</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Finalizar <span class="italic text-rosa-claro">pedido.</span>
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Confira os itens e deixe seus dados para organizar a solicitação.
+          </p>
+        </div>
+
+        <div class="col-span-5">
+          <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+            <span class="w-8 h-8 rounded-full bg-surface border border-rosa-escuro/60 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline italic text-headline-sm text-rosa-claro">feito com carinho</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Sua encomenda na doceria</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step Indicator Bar -->
+      <section aria-label="Etapas do pedido" class="rounded-md bg-surface-container border border-outline-variant px-gutter-md py-gutter-md">
+        <ol class="flex items-center justify-center gap-gutter-sm">
+          <li data-step="1" class="step-item flex items-center gap-gutter-xs">
+            <span class="step-badge w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center">1</span>
+            <span data-design-text-token="body-sm" class="step-label font-body text-body-sm text-on-surface font-semibold">Seus dados</span>
+          </li>
+          <li aria-hidden="true" class="w-8 h-px bg-outline"></li>
+          <li data-step="2" class="step-item flex items-center gap-gutter-xs">
+            <span class="step-badge w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center">2</span>
+            <span data-design-text-token="body-sm" class="step-label font-body text-body-sm text-on-surface font-semibold">Entrega</span>
+          </li>
+          <li aria-hidden="true" class="w-8 h-px bg-outline"></li>
+          <li data-step="3" class="step-item flex items-center gap-gutter-xs">
+            <span class="step-badge w-6 h-6 rounded-full bg-surface border border-outline text-on-surface-variant font-label text-label-lg flex items-center justify-center">3</span>
+            <span data-design-text-token="body-sm" class="step-label font-body text-body-sm text-on-surface-variant">Confirmação</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Tablet Grid: 7/5 balanced columns -->
+      <div class="grid grid-cols-12 items-start gap-gutter-md">
+
+        <!-- Left Column: Forms -->
+        <form id="checkout-form" class="col-span-7 flex flex-col gap-gutter-md" novalidate>
+
+          <!-- Card 1: Seus dados -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">1</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Seus dados</h2>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Informações para registrar sua solicitação.</p>
+            </header>
+
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nome completo *</span>
+                <input id="customer-name" type="text" required placeholder="Seu nome" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Telefone / WhatsApp *</span>
+                <input id="customer-phone" type="tel" required inputmode="tel" placeholder="(11) 99999-9999" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+          </article>
+
+          <!-- Card 2: Como prefere receber? -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">2</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Como prefere receber?</h2>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Selecione uma opção para a entrega.</p>
+            </header>
+
+            <fieldset class="grid grid-cols-1 gap-gutter-sm">
+              <legend class="sr-only">Modalidade de entrega</legend>
+              <label class="delivery-option flex items-center gap-gutter-sm rounded bg-surface border border-rosa-escuro px-gutter-md py-2.5 cursor-pointer">
+                <input type="radio" name="delivery" value="retirada" checked class="text-primary bg-surface border-outline focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Retirada</span>
+              </label>
+              <label class="delivery-option flex items-center gap-gutter-sm rounded bg-surface border border-outline px-gutter-md py-2.5 cursor-pointer">
+                <input type="radio" name="delivery" value="entrega" class="text-primary bg-surface border-outline focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Entrega em domicílio</span>
+              </label>
+            </fieldset>
+
+            <div id="delivery-address-wrap" class="hidden flex-col gap-gutter-xs">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Endereço completo *</span>
+                <input id="customer-address" type="text" placeholder="Rua, número, complemento e bairro" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <p id="delivery-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Para retirada na loja, o endereço será informado após a confirmação.
+            </p>
+          </article>
+
+          <!-- Card 3: Forma de pagamento -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">3</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Forma de pagamento</h2>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Informe sua preferência para agilizar o atendimento.</p>
+            </header>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Escolha uma opção</span>
+              <select id="payment-method" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="Pix — combinar com a loja">Pix — combinar com a loja</option>
+                <option value="Cartão de crédito na entrega">Cartão de crédito na entrega</option>
+                <option value="Cartão de débito na entrega">Cartão de débito na entrega</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </label>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              O pagamento não é processado aqui. A confirmação final ocorre com a loja.
+            </p>
+          </article>
+
+          <!-- Card 4: Observações -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Observações (opcional)</span>
+              <textarea id="order-notes" rows="3" placeholder="Alguma informação para a loja?" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+            </label>
+          </article>
+
+          <div id="form-feedback" class="hidden rounded border border-rosa-escuro bg-surface-container px-gutter-md py-3 text-body-sm text-on-surface"></div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-rosa-claro">
+            <span data-design-text-token="label-lg">Registrar solicitação</span>
+          </button>
+        </form>
+
+        <!-- Right Column: Resumo da sacola -->
+        <aside class="col-span-5">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-rosa-escuro/70 p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">Conferência antes de enviar</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Resumo da sacola</h2>
+            </header>
+
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mini Cupcake de Chocolate x 1</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums shrink-0">R$ 40,00</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Subtotal estimado</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">R$ 40,00</span>
+            </div>
+
+            <a href="#sacola" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-rosa-claro hover:text-primary">
+              <span data-design-text-token="label-sm">Editar minha sacola</span>
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <div class="rounded bg-surface border border-outline-variant p-gutter-sm flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                A solicitação é registrada para organizar seu pedido e confirmar com a loja.
+              </p>
+            </div>
+          </article>
+        </aside>
+
+      </div>
+
+      <!-- Privacy & Local Receipts Card -->
+      <section aria-label="Comprovantes neste navegador">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="w-8 h-8 rounded bg-surface border border-outline flex items-center justify-center text-primary shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">Privacidade local</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Comprovantes neste navegador</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                São guardados apenas o número, a data e hora, o subtotal e os itens sem expor os dados pessoais. Você pode apagar os comprovantes abaixo a qualquer momento.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <button id="clear-receipts-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-rosa-claro">
+              <span data-design-text-token="label-lg">Apagar comprovantes locais</span>
+            </button>
+          </div>
+
+          <div id="receipts-list" class="rounded bg-surface border border-outline-variant px-gutter-md py-3">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Os comprovantes salvos ficam disponíveis apenas neste dispositivo para consulta rápida.
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full border-t border-rosa-escuro/50 bg-surface-container-low mt-gutter-lg">
+      <div class="max-w-3xl mx-auto px-gutter-lg py-gutter-lg grid grid-cols-12 gap-gutter-md">
+        <div class="col-span-12 flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded bg-surface-container border border-rosa-escuro/60 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">bakery_dining</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Donuts</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Doces artesanais preparados de maneira personalizada para tornar seus momentos inesquecíveis.
+          </p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">A loja</h3>
+          <a href="#inicio" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Início</a>
+          <a href="#cardapio" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Cardápio</a>
+          <a href="#combos" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Combos</a>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">Atendimento</h3>
+          <a href="#contato" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Fale conosco</a>
+          <a href="#como-pedir" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Como pedir</a>
+          <a href="#privacidade" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Privacidade</a>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">Central rápida</h3>
+          <a href="#checkout" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Página de pedido</a>
+          <a href="#comprovantes" class="font-body text-body-sm text-on-surface-variant hover:text-rosa-claro">Comprovantes</a>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-rosa-suave">Pagamento</h3>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <span class="px-1.5 py-1 rounded border border-outline bg-surface text-center font-label text-label-sm uppercase text-on-surface-variant">Pix</span>
+            <span class="px-1.5 py-1 rounded border border-outline bg-surface text-center font-label text-label-sm uppercase text-on-surface-variant">Crédito</span>
+            <span class="px-1.5 py-1 rounded border border-outline bg-surface text-center font-label text-label-sm uppercase text-on-surface-variant">Débito</span>
+            <span class="px-1.5 py-1 rounded border border-outline bg-surface text-center font-label text-label-sm uppercase text-on-surface-variant">Dinheiro</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-variant">
+        <div class="max-w-3xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">© 2026 Donuts. Todos os direitos reservados.</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-rosa-suave">Rosa Chic</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+      var deliveryOptions = document.querySelectorAll('.delivery-option');
+      var addressWrap = document.getElementById('delivery-address-wrap');
+      var deliveryHint = document.getElementById('delivery-hint');
+      var form = document.getElementById('checkout-form');
+      var feedback = document.getElementById('form-feedback');
+      var receiptsList = document.getElementById('receipts-list');
+      var clearBtn = document.getElementById('clear-receipts-btn');
+      var step3 = document.querySelector('[data-step="3"]');
+
+      function updateDeliveryUI(value) {
+        deliveryOptions.forEach(function (label) {
+          var input = label.querySelector('input');
+          if (input.checked) {
+            label.classList.remove('border-outline');
+            label.classList.add('border-rosa-escuro');
+          } else {
+            label.classList.remove('border-rosa-escuro');
+            label.classList.add('border-outline');
+          }
+        });
+        if (value === 'entrega') {
+          addressWrap.classList.remove('hidden');
+          addressWrap.classList.add('flex');
+          deliveryHint.textContent = 'A taxa e o horário de entrega serão confirmados diretamente com a loja.';
+        } else {
+          addressWrap.classList.add('hidden');
+          addressWrap.classList.remove('flex');
+          deliveryHint.textContent = 'Para retirada na loja, o endereço será informado após a confirmação.';
+        }
+      }
+
+      deliveryRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () { updateDeliveryUI(radio.value); });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('customer-name').value.trim();
+        var phone = document.getElementById('customer-phone').value.trim();
+        if (!name || !phone) {
+          feedback.textContent = 'Preencha seu nome completo e telefone/WhatsApp para registrar a solicitação.';
+          feedback.classList.remove('hidden');
+          return;
+        }
+        var code = 'RC-' + Math.floor(1000 + Math.random() * 9000);
+        feedback.textContent = 'Solicitação ' + code + ' registrada com sucesso! A loja confirmará pelo WhatsApp.';
+        feedback.classList.remove('hidden');
+        if (step3) {
+          step3.querySelector('.step-badge').classList.remove('bg-surface', 'border', 'border-outline', 'text-on-surface-variant');
+          step3.querySelector('.step-badge').classList.add('bg-primary', 'text-on-primary');
+          step3.querySelector('.step-label').classList.remove('text-on-surface-variant');
+          step3.querySelector('.step-label').classList.add('text-on-surface', 'font-semibold');
+        }
+        var now = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        receiptsList.innerHTML = '<div class="flex items-center justify-between gap-gutter-sm"><span class="font-mono text-mono-sm text-rosa-claro">#' + code + '</span><span class="font-body text-body-sm text-on-surface-variant">' + now + ' • Mini Cupcake de Chocolate x 1</span><span class="font-body text-body-sm text-on-surface tabular-nums">R$ 40,00</span></div>';
+      });
+
+      clearBtn.addEventListener('click', function () {
+        try { localStorage.removeItem('rosa_chic_receipts'); } catch (err) {}
+        receiptsList.innerHTML = '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Os comprovantes salvos ficam disponíveis apenas neste dispositivo para consulta rápida.</p>';
+      });
+    })();
+  </script>
+
+
+</body></html>
