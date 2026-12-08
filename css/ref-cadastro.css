@@ -72,15 +72,7 @@ body.pagina-referencia-cadastro .cadastro-vitrine {
   border: 1px solid color-mix(in srgb, var(--accent-soft) 38%, transparent);
   box-shadow: var(--shadow);
 }
-body.pagina-referencia-cadastro .cadastro-vitrine::before,
-body.pagina-referencia-cadastro .cadastro-vitrine::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border: 1px solid color-mix(in srgb, var(--accent-soft) 29%, transparent);
-  border-radius: 50%;
-  pointer-events: none;
-}
+
 body.pagina-referencia-cadastro .cadastro-vitrine::before {
   width: 340px;
   height: 340px;
@@ -106,11 +98,7 @@ body.pagina-referencia-cadastro .cartao-sobretitulo {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-body.pagina-referencia-cadastro .vitrine-antetitulo::before {
-  content: "✦";
-  margin-right: 9px;
-  color: var(--accent);
-}
+
 body.pagina-referencia-cadastro .cadastro-vitrine h2 {
   max-width: 470px;
   margin: 0 0 14px;

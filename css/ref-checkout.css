@@ -28,15 +28,7 @@ body.pagina-referencia-finalizar .finalizar-destaque .sobretitulo {
   gap: 10px;
   margin-bottom: 10px;
 }
-body.pagina-referencia-finalizar .finalizar-destaque .sobretitulo::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
-}
+
 body.pagina-referencia-finalizar .finalizar-destaque h1 {
   max-width: 680px;
   margin: 0 0 10px;

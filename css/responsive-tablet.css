@@ -96,6 +96,7 @@
   }
 }
 
+
 @media (min-width: 681px) and (max-width: 900px) {
   .pagina-principal,
   main,
@@ -140,6 +141,7 @@
     display: none !important;
   }
 }
+
 
 
 @media (min-width: 681px) and (max-width: 820px) {
@@ -188,6 +190,7 @@
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
 
 
 @media (min-width: 681px) and (max-width: 820px) {

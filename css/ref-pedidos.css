@@ -217,18 +217,7 @@ body.pagina-referencia-pedidos {
   border-radius: 7px;
   box-shadow: var(--card-shadow);
 }
-.pagina-referencia-pedidos .administracao-destaque::after {
-  position: absolute;
-  right: 24px;
-  top: -44px;
-  color: rgba(244, 211, 153, 0.09);
-  content: "✦";
-  font:
-    170px/1 Georgia,
-    serif;
-  transform: rotate(12deg);
-  pointer-events: none;
-}
+
 .pagina-referencia-pedidos .administracao-destaque-redacao {
   position: relative;
   z-index: 1;

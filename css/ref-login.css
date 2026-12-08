@@ -7,7 +7,7 @@ body.pagina-referencia-acesso .referencia-acesso-principal {
     radial-gradient(
       ellipse at 7% 18%,
       color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 31rem
+      transparent 31rem;
     ),
     radial-gradient(
       ellipse at 93% 88%,
@@ -72,14 +72,7 @@ body.pagina-referencia-acesso .referencia-acesso-vitrine {
     ),
     linear-gradient(145deg, #1b130f 0%, #332219 54%, #171012 100%);
 }
-body.pagina-referencia-acesso .referencia-acesso-vitrine::before,
-body.pagina-referencia-acesso .referencia-acesso-vitrine::after {
-  content: "";
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--accent-soft) 29%, transparent);
-  border-radius: 50%;
-  pointer-events: none;
-}
+
 body.pagina-referencia-acesso .referencia-acesso-vitrine::before {
   width: 310px;
   height: 310px;
